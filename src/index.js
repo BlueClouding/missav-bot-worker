@@ -234,7 +234,7 @@ async function executeSingleCrawlTask(config, storage, crawler, sourceName, subs
 }
 
 /**
- * 返回帮助文本
+ * Return help text
  */
 function getHelpText() {
   return `
@@ -244,101 +244,60 @@ function getHelpText() {
   <meta charset="UTF-8">
   <title>MissAV Bot Worker v2.0</title>
   <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      max-width: 800px;
-      margin: 50px auto;
-      padding: 20px;
-      background: #f5f5f5;
-    }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 800px; margin: 50px auto; padding: 20px; background: #f5f5f5; }
     h1 { color: #333; }
-    .info {
-      background: white;
-      padding: 20px;
-      border-radius: 8px;
-      margin: 20px 0;
-    }
-    code {
-      background: #e8e8e8;
-      padding: 2px 6px;
-      border-radius: 4px;
-    }
-    pre {
-      background: #2d2d2d;
-      color: #f8f8f2;
-      padding: 15px;
-      border-radius: 8px;
-      overflow-x: auto;
-    }
-    .feature {
-      display: flex;
-      align-items: center;
-      margin: 10px 0;
-    }
-    .feature-icon {
-      font-size: 24px;
-      margin-right: 10px;
-    }
+    .info { background: white; padding: 20px; border-radius: 8px; margin: 20px 0; }
+    code { background: #e8e8e8; padding: 2px 6px; border-radius: 4px; }
+    .feature { display: flex; align-items: center; margin: 10px 0; }
+    .feature-icon { font-size: 24px; margin-right: 10px; }
   </style>
 </head>
 <body>
   <h1>🤖 MissAV Bot Worker v2.0</h1>
-  
   <div class="info">
-    <h2>🎯 双爬虫版本</h2>
-    <p>支持同时抓取 MissAV 和 JAVNinja 两个网站的视频！</p>
-    <div class="feature">
-      <span class="feature-icon">🎬</span>
-      <span>MissAV (missav.ai)</span>
-    </div>
-    <div class="feature">
-      <span class="feature-icon">🎥</span>
-      <span>JAVNinja (javninja.com)</span>
-    </div>
+    <h2>🎯 Dual Crawler Version</h2>
+    <p>Supports crawling videos from both MissAV and JAVNinja.</p>
+    <div class="feature"><span class="feature-icon">🎬</span><span>MissAV (missav.ai)</span></div>
+    <div class="feature"><span class="feature-icon">🎥</span><span>JAVNinja (javninja.com)</span></div>
   </div>
-  
   <div class="info">
-    <h2>状态信息</h2>
-    <p>✅ 服务运行正常</p>
-    <p>📅 启动时间: ${new Date().toLocaleString('zh-CN')}</p>
-    <p>📝 版本: 2.0.0</p>
+    <h2>Status</h2>
+    <p>✅ Service is running normally</p>
+    <p>📅 Start time: ${new Date().toLocaleString('en-US')}</p>
+    <p>📝 Version: 2.0.0</p>
   </div>
-  
   <div class="info">
-    <h2>使用说明</h2>
-    <p>这是一个基于 Cloudflare Worker 的 Telegram 机器人，支持同时抓取 MissAV 和 JAVNinja 两个网站的最新视频。</p>
-    
-    <h3>支持的命令：</h3>
+    <h2>Usage</h2>
+    <p>This is a Telegram bot based on Cloudflare Worker, supporting crawling latest videos from both MissAV and JAVNinja.</p>
+    <h3>Supported commands:</h3>
     <ul>
-      <li><code>/subscribe</code> - 订阅全部新片（两个网站）</li>
-      <li><code>/subscribe 演员名</code> - 订阅指定演员</li>
-      <li><code>/subscribe #标签</code> - 订阅指定标签</li>
-      <li><code>/unsubscribe</code> - 取消全部订阅</li>
-      <li><code>/list</code> - 查看订阅列表</li>
-      <li><code>/search 关键词</code> - 搜索视频（两个网站）</li>
-      <li><code>/latest</code> - 查看最新视频</li>
-      <li><code>/help</code> - 查看帮助</li>
+      <li><code>/subscribe</code> - Subscribe to all new videos (both sites)</li>
+      <li><code>/subscribe ActorName</code> - Subscribe to a specific actor</li>
+      <li><code>/subscribe #tag</code> - Subscribe to a specific tag</li>
+      <li><code>/unsubscribe</code> - Cancel all subscriptions</li>
+      <li><code>/list</code> - View subscription list</li>
+      <li><code>/search keyword</code> - Search videos (both sites)</li>
+      <li><code>/latest</code> - View latest videos</li>
+      <li><code>/help</code> - View help</li>
     </ul>
   </div>
-  
   <div class="info">
-    <h2>配置说明</h2>
-    <p>需要在 wrangler.toml 中配置以下环境变量：</p>
+    <h2>Configuration</h2>
+    <p>The following environment variables must be configured in wrangler.toml:</p>
     <ul>
       <li><code>TELEGRAM_BOT_TOKEN</code> - Telegram Bot Token</li>
-      <li><code>MISSAV_CRAWL_INTERVAL</code> - 爬取间隔（毫秒）</li>
-      <li><code>JAVNJINJA_BASE_URL</code> - JAVNinja 网站地址（可选）</li>
+      <li><code>MISSAV_CRAWL_INTERVAL</code> - Crawl interval (milliseconds)</li>
+      <li><code>JAVNJINJA_BASE_URL</code> - JAVNinja site URL (optional)</li>
     </ul>
   </div>
-  
   <div class="info">
-    <h2>API 端点</h2>
+    <h2>API Endpoints</h2>
     <ul>
       <li><code>/webhook</code> - Telegram Webhook</li>
-      <li><code>/cron</code> - 触发双爬虫任务</li>
-      <li><code>/cron/missav</code> - 只爬取 MissAV</li>
-      <li><code>/cron/javninja</code> - 只爬取 JAVNinja</li>
-      <li><code>/health</code> - 健康检查</li>
+      <li><code>/cron</code> - Trigger dual crawler task</li>
+      <li><code>/cron/missav</code> - Crawl MissAV only</li>
+      <li><code>/cron/javninja</code> - Crawl JAVNinja only</li>
+      <li><code>/health</code> - Health check</li>
     </ul>
   </div>
 </body>
